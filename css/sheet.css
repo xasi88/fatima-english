@@ -1,0 +1,40 @@
+/* Лист урока: экран и печать A4 */
+.sheet { padding: 20px 16px; overflow-wrap: anywhere; }
+.sheet h3 { font-weight: 800; font-size: 15px; color: var(--mist); margin-bottom: 4px; }
+.sheet .title { font-weight: 900; font-size: 24px; line-height: 1.2; margin-bottom: 12px; }
+.sheet .task { font-weight: 800; font-size: 18px; margin: 20px 0 8px; }
+.sheet .task::before { content: "▸ "; color: var(--tomato); }
+.v { color: var(--tomato); }
+.c { color: var(--ocean); }
+.dg { background: var(--sun-soft); box-shadow: inset 0 -4px 0 var(--sun); border-radius: 4px; }
+.me { background: var(--sun-soft); box-shadow: inset 0 -6px 0 var(--sun); border-radius: 8px; padding: 0 6px; }
+.big { font-weight: 900; font-size: 44px; line-height: 1.15; letter-spacing: 1px; }
+.abc { display: grid; grid-template-columns: repeat(auto-fill, minmax(64px, 1fr)); gap: 6px; }
+.abc span { font-weight: 900; font-size: 28px; text-align: center; border: 1.5px solid var(--sky-dot); border-radius: 8px; padding: 2px 0; }
+.abc span.mine { background: var(--sun-soft); border-color: var(--ink); }
+.words { display: flex; flex-wrap: wrap; gap: 8px 20px; font-weight: 900; font-size: 30px; line-height: 1.25; }
+.words.sm { font-size: 24px; }
+.match { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 48px; font-weight: 900; font-size: 32px; }
+.match div:nth-child(even) { text-align: right; }
+.tbl { width: 100%; border-collapse: collapse; font-size: 17px; }
+.tbl th { text-align: left; font-size: 14px; color: var(--mist); font-weight: 800; padding: 4px 6px; }
+.tbl td { border-top: 1.5px solid var(--sky-dot); padding: 6px; vertical-align: middle; }
+.tbl .L { font-weight: 900; font-size: 28px; white-space: nowrap; }
+.tbl .w { font-weight: 900; font-size: 22px; }
+.box { display: inline-block; width: 26px; height: 26px; border: 2px solid var(--ink); border-radius: 6px; vertical-align: middle; }
+.sent { font-weight: 800; font-size: 24px; line-height: 1.4; margin-bottom: 6px; }
+.story { font-weight: 700; font-size: 22px; line-height: 1.6; }
+.line { border-bottom: 2px dashed var(--mist); height: 40px; }
+.q { font-weight: 700; font-size: 19px; margin-top: 10px; }
+.split { font-weight: 900; font-size: 28px; letter-spacing: 6px; }
+.note { color: var(--mist); font-size: 14px; margin-top: 16px; }
+
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body { background: #fff; }
+  .wrap { max-width: none; padding: 0; }
+  .noprint, .dock, .top { display: none !important; }
+  .sheet { border: none; box-shadow: none; padding: 0; }
+  .sheet .task, .sent, .q { break-inside: avoid; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
