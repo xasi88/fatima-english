@@ -1,5 +1,5 @@
 // Слова, буквы, звуки и раскраска букв для листов уроков.
-import { ROLES, latin } from "./store.js?v=7344af0d";
+import { ROLES, latin } from "./store.js?v=aed412bb";
 
 export const VOWELS = "aeiou";
 export const ABC = "abcdefghijklmnopqrstuvwxyz".split("");

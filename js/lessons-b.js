@@ -1,5 +1,5 @@
 // Уроки 6-10: слова, предложения, тексты, проверка.
-import { TOP, BASIC, HARD, TRICKY, paint, paintW, paintText, esc, shuffle } from "./words.js?v=7344af0d";
+import { TOP, BASIC, HARD, TRICKY, paint, paintW, paintText, esc, shuffle } from "./words.js?v=aed412bb";
 
 const PATS = [...Object.keys(BASIC), ...Object.keys(HARD)];
 const task = (t) => `<p class="task">${t}</p>`;

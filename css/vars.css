@@ -1,4 +1,4 @@
-/* Все значения вида. Источник: docs/Брендбук.md */
+/* Все значения вида. Источник: docs/Брендбук.md (версия 2) */
 @font-face {
   font-family: "Nunito";
   src: url("../fonts/nunito.woff2") format("woff2");
@@ -6,20 +6,36 @@
   font-display: swap;
 }
 :root {
-  --ink: #1E2235;
-  --paper: #FFFFFF;
-  --sky: #E9F3FF;
+  --sea: #3DB4F2;
+  --sea-deep: #1F8FD6;
+  --grass: #62CC4A;
+  --grass-dark: #3E9E2E;
+  --sand: #FFE08A;
+  --coral: #FF5A4E;
+  --coral-dark: #D93A30;
+  --blue: #2F6DF6;
+  --blue-dark: #1F4FC4;
+  --plum: #8A4DF0;
+  --plum-dark: #6430C2;
+  --sun: #FFC93C;
+  --sun-dark: #E0A10F;
+  --night: #232046;
+  --cloud: #FFFFFF;
+  --mist: #6B6A8A;
+
+  /* для листов печати (старые имена) */
+  --ink: var(--night);
+  --paper: var(--cloud);
+  --sky: #EEF7FF;
   --sky-dot: #C5DCF7;
-  --tomato: #FF5B3A;
-  --ocean: #2276F0;
-  --mint: #18B47D;
-  --sun: #FFC53D;
+  --tomato: var(--coral);
+  --ocean: var(--blue);
+  --mint: var(--grass);
   --sun-soft: #FFF1C7;
-  --mist: #6B7390;
+
   --font: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --radius: 14px;
-  --radius-btn: 12px;
-  --line: 2px;
-  --shadow: 3px 3px 0 var(--ink);
-  --tap: 48px;
+  --r: 20px;
+  --r-tile: 18px;
+  --edge: 3px solid var(--night);
+  --tap: 56px;
 }

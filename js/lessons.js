@@ -1,7 +1,7 @@
 // 10 уроков по плану Фатимы (docs/Сведения.md). Лист собирается из шаблона и слов ребёнка.
-import { personal, seeded } from "./words.js?v=7344af0d";
-import { l1, l2, l3, l4, l5 } from "./lessons-a.js?v=7344af0d";
-import { l6, l7, l8, l9, l10 } from "./lessons-b.js?v=7344af0d";
+import { personal, seeded } from "./words.js?v=aed412bb";
+import { l1, l2, l3, l4, l5 } from "./lessons-a.js?v=aed412bb";
+import { l6, l7, l8, l9, l10 } from "./lessons-b.js?v=aed412bb";
 
 export const LESSONS = [
   ["Алфавит: большие и маленькие буквы", "The alphabet", l1],

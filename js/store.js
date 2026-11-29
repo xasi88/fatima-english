@@ -20,7 +20,7 @@ export function newKid() {
     id: Date.now().toString(36) + Math.random().toString(36).slice(2, 6),
     name: "", surname: "", boy: false,
     family: [{ role: "mom", name: "" }, { role: "dad", name: "" }],
-    likes: "", done: [], at: 1,
+    likes: "", done: [], at: 1, apples: {},
   };
 }
 export const kids = () => read().kids;
@@ -46,6 +46,19 @@ export function toggleDone(id, n) {
   saveKid(kid);
   return !has;
 }
+
+// Остров пройден: яблоки (лучший результат), следующий остров открыт.
+export function finishIsland(id, n, apples) {
+  const kid = getKid(id);
+  if (!kid) return;
+  kid.apples = kid.apples || {};
+  kid.apples[n] = Math.max(kid.apples[n] || 0, apples);
+  if (!kid.done.includes(n)) kid.done = [...kid.done, n].sort((a, b) => a - b);
+  kid.at = Math.max(kid.at || 1, Math.min(10, n + 1));
+  saveKid(kid);
+}
+export const appleCount = (kid) => Object.values(kid.apples || {}).reduce((a, b) => a + b, 0);
+export const player = () => kids()[0] || null;
 
 export const exportText = () => JSON.stringify(read(), null, 1);
 export function importText(text) {

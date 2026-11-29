@@ -1,0 +1,83 @@
+/* Экран игры */
+.game {
+  min-height: 100vh; min-height: 100dvh;
+  display: flex; flex-direction: column;
+  background: var(--plum); color: #fff;
+  padding: calc(10px + env(safe-area-inset-top)) 14px calc(16px + env(safe-area-inset-bottom));
+}
+.game.i2, .game.i7 { background: var(--blue); }
+.game.i3, .game.i8 { background: #13A89E; }
+.game.i4, .game.i9 { background: var(--coral); }
+.game.i5, .game.i10 { background: #F28A1D; }
+.ghead { display: flex; align-items: center; gap: 10px; max-width: 640px; width: 100%; margin: 0 auto; }
+.ghead .b3 { margin-bottom: 4px; }
+.prog {
+  flex: 1; height: 22px; border: var(--edge); border-radius: 12px;
+  background: rgba(255,255,255,.35); overflow: hidden;
+}
+.prog i { display: block; height: 100%; background: var(--sun); border-right: var(--edge); transition: width .3s; }
+.gbody {
+  flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px;
+  max-width: 640px; width: 100%; margin: 0 auto; padding: 16px 0;
+}
+.ask {
+  display: flex; align-items: center; gap: 12px;
+  font-weight: 900; font-size: 26px; line-height: 1.2; text-align: center; justify-content: center;
+}
+.ask .ru { display: block; font-size: 15px; font-weight: 700; opacity: .85; }
+.ask .b3 { margin-bottom: 4px; flex: none; }
+.big-letter {
+  font-size: 96px; min-width: 140px; min-height: 140px; border-radius: 30px;
+}
+.opts { display: flex; flex-wrap: wrap; gap: 18px 14px; justify-content: center; padding-top: 12px; }
+.opts.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); width: 100%; }
+.slots { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; min-height: 80px; }
+.slot {
+  min-width: 56px; height: 72px; border: 3px dashed rgba(255,255,255,.7); border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 900; font-size: 40px; background: rgba(255,255,255,.12); padding: 0 8px;
+}
+.slot.filled { background: var(--cloud); border: var(--edge); }
+.slot.wide { min-width: 80px; font-size: 26px; }
+.read {
+  background: var(--cloud); color: var(--night); border: var(--edge); border-radius: 24px;
+  box-shadow: 0 6px 0 rgba(0,0,0,.2);
+  padding: 18px 16px; width: 100%;
+  font-weight: 900; font-size: 26px; line-height: 1.6;
+}
+.read button {
+  background: none; border: 0; padding: 0 2px; border-radius: 8px; font: inherit; line-height: inherit;
+  min-height: 44px;
+}
+.read button.on { background: #FFF1C7; }
+.yn { display: flex; gap: 14px; }
+.yn .b3 { min-width: 120px; }
+
+/* Окно победы */
+.win {
+  position: fixed; inset: 0; z-index: 30;
+  display: flex; align-items: center; justify-content: center; padding: 20px;
+  background: rgba(35,32,70,.55);
+}
+.win .box {
+  position: relative; z-index: 2;
+  width: 100%; max-width: 380px; text-align: center;
+  background: var(--cloud); color: var(--night); border: var(--edge); border-radius: 30px;
+  padding: 26px 20px 18px; animation: pop .35s;
+}
+.win h2 { font-weight: 900; font-size: 32px; }
+.win .apples { display: flex; justify-content: center; gap: 6px; margin: 14px 0 18px; }
+.win .apples svg { width: 54px; height: 54px; animation: pop .4s backwards; }
+.win .apples svg:nth-child(2) { animation-delay: .15s; }
+.win .apples svg:nth-child(3) { animation-delay: .3s; }
+.confetti { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.confetti i {
+  position: absolute; top: -20px; width: 12px; height: 12px;
+  animation: fall 2.4s ease-in forwards;
+}
+@keyframes fall { to { transform: translateY(110vh) rotate(540deg); } }
+
+@media (max-height: 640px) {
+  .big-letter { font-size: 72px; min-width: 110px; min-height: 110px; }
+  .gbody { gap: 12px; }
+}

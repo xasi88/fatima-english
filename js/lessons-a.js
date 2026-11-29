@@ -1,5 +1,5 @@
 // Уроки 1-5: буквы, звуки, буквосочетания.
-import { ABC, LETTER, CVC, BASIC, HARD, MAGIC_E, TRICKY, VOWELS, NAME_PATS, paint, paintW, esc, shuffle, withPattern } from "./words.js?v=7344af0d";
+import { ABC, LETTER, CVC, BASIC, HARD, MAGIC_E, TRICKY, VOWELS, NAME_PATS, paint, paintW, esc, shuffle, withPattern } from "./words.js?v=aed412bb";
 
 const task = (t) => `<p class="task">${t}</p>`;
 const lines = (n) => `<div class="line"></div>`.repeat(n);

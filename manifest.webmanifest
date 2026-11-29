@@ -1,15 +1,24 @@
 {
   "id": "/fatima-english/",
-  "name": "Fatima English",
+  "name": "Fatima English: учимся читать играя",
   "short_name": "Fatima English",
+  "description": "Игра для детей: читать по-английски на именах своей семьи. 10 островов, говорящие буквы.",
   "lang": "ru",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
-  "background_color": "#E9F3FF",
-  "theme_color": "#E9F3FF",
+  "orientation": "portrait",
+  "background_color": "#8A4DF0",
+  "theme_color": "#3DB4F2",
+  "categories": ["education", "kids", "games"],
   "icons": [
     { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" },
     { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "screenshots": [
+    { "src": "shot-map.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Карта островов" },
+    { "src": "shot-game.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Говорящие буквы" }
   ]
 }

@@ -1,44 +1,50 @@
-// Маршруты и действия. Экраны: #/ дети, #/kid/id, #/edit/id, #/lesson/id/n
-import { listScreen, kidScreen, editScreen, saveKid, removeKid } from "./screens.js?v=7344af0d";
-import { getKid, toggleDone, exportText, importText } from "./store.js?v=7344af0d";
-import { LESSONS, buildSheet } from "./lessons.js?v=7344af0d";
-import { esc } from "./words.js?v=7344af0d";
-import { VERSION } from "./version.js?v=7344af0d";
+// Маршруты: #/ карта (или приветствие), #/play/n игра, #/adult взрослым,
+// #/edit/id анкета, #/sheets и #/sheet/n листы для печати.
+import { helloScreen, mapScreen, adultScreen, sheetsScreen, editScreen } from "./screens.js?v=aed412bb";
+import { player, saveKid, exportText, importText } from "./store.js?v=aed412bb";
+import { buildSheet, LESSONS } from "./lessons.js?v=aed412bb";
+import { startIsland, onPlayClick } from "./play.js?v=aed412bb";
+import { install, showInstallButtons } from "./install.js?v=aed412bb";
+import { esc } from "./words.js?v=aed412bb";
+import { say } from "./speech.js?v=aed412bb";
 
 const root = document.getElementById("app");
 let draft = null;
 
-function lessonScreen(id, n) {
-  const k = getKid(id);
-  if (!k || !(n >= 1 && n <= 10)) return null;
-  const done = k.done.includes(n);
-  const prev = n > 1 ? n - 1 : 10, next = n < 10 ? n + 1 : 1;
-  return `
-    <div class="top"><a class="btn back" href="#/kid/${k.id}" aria-label="Назад">‹</a>
-      <h1>${esc(k.name)} · ${n}</h1>
-      <button class="btn small ${done ? "ok" : ""}" data-act="done" data-n="${n}">${done ? "Пройден ✓" : "Пройден?"}</button></div>
-    <article class="sticker sheet appear">${buildSheet(k, n)}</article>
-    <p class="hint noprint" style="margin-top:12px">${esc(LESSONS[n - 1][0])}. Лист меняется только после правки слов ребёнка.</p>
-    <div class="dock three">
-      <a class="btn" href="#/lesson/${k.id}/${prev}" aria-label="Урок ${prev}">‹ ${prev}</a>
-      <button class="btn main" data-act="print">Печать</button>
-      <a class="btn" href="#/lesson/${k.id}/${next}" aria-label="Урок ${next}">${next} ›</a></div>`;
+function sheetScreen(kid, n) {
+  if (!(n >= 1 && n <= 10)) return null;
+  return `<section class="adult"><div class="wrap">
+    <div class="top noprint"><a class="b3 white round" href="#/sheets" aria-label="Назад">‹</a><h1>${n}. ${esc(LESSONS[n - 1][0])}</h1></div>
+    <article class="sheet" style="background:#fff;border:3px solid var(--night);border-radius:20px">${buildSheet(kid, n)}</article>
+    <div class="dock noprint"><button class="b3 plum" data-act="print">Печать или PDF</button></div>
+  </div></section>`;
 }
 
 function render() {
-  const [, page, id, n] = location.hash.split("/");
+  const [, page = "", id, n] = location.hash.split("/");
+  const kid = player();
   let html = null;
-  if (!page) html = listScreen();
-  else if (page === "kid") html = kidScreen(id);
-  else if (page === "lesson") html = lessonScreen(id, Number(n));
-  else if (page === "edit") {
+  if (page !== "edit") draft = null;
+  if (page === "edit") {
     const r = editScreen(id, draft && (draft.id === id || id === "new") ? draft : null);
     if (r) { draft = r.kid; html = r.html; }
+  } else if (!kid) html = helloScreen();
+  else if (page === "") html = mapScreen(kid);
+  else if (page === "hello") html = helloScreen();
+  else if (page === "adult") html = adultScreen(kid);
+  else if (page === "sheets") html = sheetsScreen(kid);
+  else if (page === "sheet") html = sheetScreen(kid, Number(id));
+  else if (page === "play") {
+    const k = Number(id);
+    if (k >= 1 && k <= Math.min(10, kid.at)) { startIsland(root, kid, k); scrollTo(0, 0); return; }
   }
-  if (page !== "edit") draft = null;
   if (html === null) { location.hash = "#/"; return; }
-  root.innerHTML = `<div class="wrap">${html}<p class="hint noprint" style="margin-top:32px">Версия ${VERSION}</p></div>`;
-  window.scrollTo(0, 0);
+  root.innerHTML = html;
+  showInstallButtons();
+  if (page === "" && kid) {
+    const now = root.querySelector(".node.now");
+    if (now) setTimeout(() => now.scrollIntoView({ block: "center", behavior: "instant" in document.body.style ? "instant" : "auto" }), 30);
+  } else scrollTo(0, 0);
 }
 
 function toast(text) {
@@ -57,7 +63,8 @@ function readForm(form) {
   }
 }
 
-root.addEventListener("click", (e) => {
+document.addEventListener("click", (e) => {
+  if (location.hash.startsWith("#/play/") && onPlayClick(e)) return;
   const b = e.target.closest("[data-act]");
   if (!b) return;
   const act = b.dataset.act, form = b.closest("form");
@@ -65,16 +72,14 @@ root.addEventListener("click", (e) => {
   if (act === "boy") { draft.boy = b.dataset.v === "1"; render(); }
   else if (act === "addrow") { draft.family.push({ role: "brother", name: "" }); render(); root.querySelector(`[data-f="fname"][data-i="${draft.family.length - 1}"]`)?.focus(); }
   else if (act === "delrow") { draft.family.splice(Number(b.dataset.i), 1); render(); }
-  else if (act === "delkid") {
-    if (confirm(`Удалить ${draft.name}? Листы этого ребёнка пропадут.`)) { removeKid(draft.id); draft = null; location.hash = "#/"; }
-  }
-  else if (act === "done") {
-    const [, , id, n] = location.hash.split("/");
-    const on = toggleDone(id, Number(n));
-    render(); toast(on ? "Урок отмечен" : "Отметка снята");
-  }
+  else if (act === "adult") location.hash = "#/adult";
+  else if (act === "install") install();
+  else if (act === "closemodal") { if (e.target === b) b.closest(".sheet-modal")?.remove(); }
   else if (act === "print") window.print();
-  else if (act === "export") {
+  else if (act === "reset") {
+    const kid = player();
+    if (confirm("Начать острова заново? Яблоки пропадут, имена останутся.")) { kid.done = []; kid.at = 1; kid.apples = {}; saveKid(kid); location.hash = "#/"; }
+  } else if (act === "export") {
     const a = document.createElement("a");
     a.href = URL.createObjectURL(new Blob([exportText()], { type: "application/json" }));
     a.download = `fatima-english-${new Date().toISOString().slice(0, 10)}.json`;
@@ -86,7 +91,7 @@ root.addEventListener("change", async (e) => {
   if (e.target.dataset.act !== "import") return;
   const file = e.target.files[0];
   if (!file) return;
-  try { const n = importText(await file.text()); render(); toast(`Загружено детей: ${n}`); }
+  try { importText(await file.text()); render(); toast("Копия загружена"); }
   catch { toast("Это не файл копии"); }
 });
 
@@ -96,11 +101,13 @@ root.addEventListener("submit", (e) => {
   draft.name = draft.name.trim();
   if (!draft.name) { toast("Напишите имя ребёнка"); return; }
   draft.family = draft.family.filter((f) => f.name.trim());
+  draft.apples = draft.apples || {};
   saveKid(draft);
-  const id = draft.id;
+  const first = !location.hash.includes(draft.id);
   draft = null;
-  location.hash = `#/kid/${id}`;
-  toast("Сохранено");
+  location.hash = first ? "#/play/1" : "#/adult";
+  if (first) say("Let's play!");
+  else toast("Сохранено");
 });
 
 addEventListener("hashchange", render);
