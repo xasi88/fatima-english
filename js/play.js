@@ -1,10 +1,10 @@
 // Экран игры: раунды уровня один за другим, яблоки в конце.
-import { buildLevel, sectionById } from "./levels.js?v=ae771cd6";
-import { paint, esc, shuffle } from "./data.js?v=ae771cd6";
-import { pic } from "./pics.js?v=ae771cd6";
-import { say, ding, bonk, fanfare } from "./speech.js?v=ae771cd6";
-import { apple, speaker, close, arrow } from "./art.js?v=ae771cd6";
-import { finishLevel } from "./store.js?v=ae771cd6";
+import { buildLevel, sectionById } from "./levels.js?v=f73d0203";
+import { paint, esc, shuffle } from "./data.js?v=f73d0203";
+import { pic } from "./pics.js?v=f73d0203";
+import { say, ding, bonk, fanfare } from "./speech.js?v=f73d0203";
+import { apple, speaker, close, arrow } from "./art.js?v=f73d0203";
+import { finishLevel } from "./store.js?v=f73d0203";
 
 let S = null; // состояние игры
 let root = null;
@@ -42,12 +42,12 @@ function draw(talk = true) {
   const pct = Math.round((S.i / S.rounds.length) * 100);
   root.innerHTML = `<section class="game s-${S.sec}">
     <header class="ghead">
-      <a class="b3 white round" href="#/s/${S.sec}" aria-label="Выйти из уровня">${close}</a>
-      <div class="pbar"><img class="lion" src="img/lev-golova.webp" alt="" draggable="false"><div class="prog" role="progressbar" aria-label="Пройдено" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div></div>
+      <a class="b3 white round" href="#/" aria-label="Выйти из уровня">${close}</a>
+      <div class="pbar prog" role="progressbar" aria-label="Пройдено" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><span class="lion" style="--p:${pct / 100}"><img src="img/parovoz.webp" alt="" draggable="false"></span></div>
       <button class="b3 sun round" data-a="again" aria-label="Послушать ещё раз"${r.speak ? "" : ' style="visibility:hidden" tabindex="-1"'}>${speaker}</button>
     </header>
     <div class="gbody">
-      <div class="ask"><b>${esc(r.ask)}</b><span class="ru">${esc(r.ru)}</span></div>
+      <div class="station"><i class="roof"></i><div class="ask"><b>${esc(r.ask)}</b><span class="ru">${esc(r.ru)}</span></div></div>
       <div class="stage">${body(r)}</div>
     </div></section>`;
   if (talk) setTimeout(() => say(r.speak), 300);
@@ -110,7 +110,7 @@ function win() {
     <h2>${apples === 3 ? "Excellent!" : "Well done!"}</h2>
     <p class="hint">${esc(sec.ru)}: уровень ${S.n} пройден</p>
     <div class="apples">${[1, 2, 3].map((k) => apple(k <= apples)).join("")}</div>
-    ${nextBtn}<a class="b3 white wide" href="#/s/${S.sec}">К уровням</a></div></div>`);
+    ${nextBtn}<a class="b3 white wide" href="#/">К поезду</a></div></div>`);
 }
 
 export function onPlayClick(e) {

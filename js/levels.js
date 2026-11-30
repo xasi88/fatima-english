@@ -1,6 +1,6 @@
 // 4 раздела по 5 уровней: буквы, звуки, слоги, слова. Уровень: список раундов-игр.
-import { ABC, KEY, SAY, GROUPS, FAMILIES, SYL_LEVELS, CVC_A, CVC_EIOU, SIGHT_1, SIGHT_2, SENTENCES, ORDER, shuffle } from "./data.js?v=ae771cd6";
-import { hasPic } from "./pics.js?v=ae771cd6";
+import { ABC, KEY, SAY, GROUPS, FAMILIES, SYL_LEVELS, CVC_A, CVC_EIOU, SIGHT_1, SIGHT_2, SENTENCES, ORDER, shuffle } from "./data.js?v=f73d0203";
+import { hasPic } from "./pics.js?v=f73d0203";
 
 const up = (l) => l.toUpperCase();
 const sayW = (w) => SAY[w] || w;

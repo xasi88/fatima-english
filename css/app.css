@@ -4,13 +4,15 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   font: 700 17px/1.4 var(--font);
   color: var(--night);
-  background: var(--cream);
+  background: var(--sky);
   min-height: 100vh; min-height: 100dvh;
   overflow-x: hidden;
   overscroll-behavior: none;
   -webkit-tap-highlight-color: transparent;
   user-select: none; -webkit-user-select: none;
 }
+/* Фон: небо и холмы (рисунок Codex), стоит на месте при прокрутке */
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; background: url("../img/fon.webp") center bottom / cover no-repeat, linear-gradient(var(--sky-deep), var(--sky)); }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
 svg { display: block; }
@@ -62,6 +64,7 @@ button.tile:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--line)
   display: inline-flex; align-items: center; gap: 6px;
   height: 48px; padding: 0 14px 0 10px;
   background: var(--cloud); border: var(--edge); border-radius: 24px;
+  box-shadow: 0 4px 0 rgba(47,122,214,.35);
   font-weight: 900; font-size: 20px; white-space: nowrap;
 }
 .chip svg { width: 28px; height: 28px; }

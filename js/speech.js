@@ -1,6 +1,6 @@
 // Живой голос: записи людей из audio/ (Wiktionary, Commons, Tatoeba), без синтеза речи.
 // Плюс короткие тоны «верно» и «неверно». Звук идёт через Web Audio: на iPhone он не глохнет после паузы.
-import { partsOf } from "./data.js?v=ae771cd6";
+import { partsOf } from "./data.js?v=f73d0203";
 
 let ctx = null;
 let clips = {};

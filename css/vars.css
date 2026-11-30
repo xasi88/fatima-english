@@ -1,4 +1,4 @@
-/* Все значения вида. Источник: docs/Брендбук.md (версия 3, «жёлтый мультик») */
+/* Все значения вида. Источник: docs/Брендбук.md (версия 4, «Поезд букв») */
 @font-face {
   font-family: "Nunito";
   src: url("../fonts/nunito.woff2") format("woff2");
@@ -18,6 +18,18 @@
   --plum-dark: #7A4AD6;
   --grass: #6CC24A;
   --grass-dark: #4E9E32;
+  --orange: #FF9A3C;
+  --orange-dark: #E57A1C;
+  --pink: #FF7DB0;
+  --pink-dark: #E2558E;
+  --sky: #8FD3FF;
+  --sky-deep: #3DB4F2;
+  --wood: #B97A45;
+  --wood-dark: #8E5A2E;
+  --roof: #F0473C;
+  --roof-dark: #C9302A;
+  --sand: #F4DDB0;
+  --steel: #9AA4AE;
   --cloud: #FFFFFF;
   --night: #4A3426;
   --mist: #8C7462;

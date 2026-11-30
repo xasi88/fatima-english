@@ -1,10 +1,10 @@
 // Маршруты: #/ главный, #/s/раздел уровни, #/play/раздел/n игра.
-import { homeScreen, sectionScreen } from "./screens.js?v=ae771cd6";
-import { startLevel, onPlayClick } from "./play.js?v=ae771cd6";
-import { sectionById } from "./levels.js?v=ae771cd6";
-import { isOpen, resetAll } from "./store.js?v=ae771cd6";
-import { install, showInstallButtons } from "./install.js?v=ae771cd6";
-import { esc } from "./data.js?v=ae771cd6";
+import { homeScreen, sectionScreen, drawRails } from "./screens.js?v=f73d0203";
+import { startLevel, onPlayClick } from "./play.js?v=f73d0203";
+import { sectionById } from "./levels.js?v=f73d0203";
+import { isOpen, resetAll } from "./store.js?v=f73d0203";
+import { install, showInstallButtons } from "./install.js?v=f73d0203";
+import { esc } from "./data.js?v=f73d0203";
 
 const root = document.getElementById("app");
 
@@ -19,6 +19,7 @@ function render() {
   }
   if (html === null) { location.replace("#/"); return; }
   root.innerHTML = html;
+  drawRails(root);
   showInstallButtons();
   scrollTo(0, 0);
 }
@@ -52,4 +53,6 @@ async function credits() {
 }
 
 addEventListener("hashchange", render);
+addEventListener("resize", () => drawRails(root));
+document.fonts?.ready.then(() => drawRails(root));
 render();

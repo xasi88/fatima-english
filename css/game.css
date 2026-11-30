@@ -2,21 +2,34 @@
 .game {
   min-height: 100vh; min-height: 100dvh;
   display: flex; flex-direction: column;
-  background: var(--cream); color: var(--night);
+  color: var(--night);
   padding: calc(12px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
 }
 .ghead, .gbody { width: 100%; max-width: 480px; margin-left: auto; margin-right: auto; }
 .ghead { display: grid; grid-template-columns: var(--tap) minmax(0, 1fr) var(--tap); align-items: center; gap: 12px; }
-.pbar { display: flex; align-items: center; gap: 8px; min-width: 0; }
-.lion { width: 52px; height: 52px; flex: none; }
+/* Шкала: рельсы, паровоз со львёнком едет слева направо */
+.pbar {
+  position: relative; height: 56px; min-width: 0;
+  background: linear-gradient(var(--steel), var(--steel)) 0 calc(100% - 6px) / 100% 6px no-repeat,
+    repeating-linear-gradient(90deg, var(--wood) 0 5px, transparent 5px 13px) 0 100% / 100% 14px no-repeat;
+}
+.pbar .lion { position: absolute; bottom: 2px; left: calc(var(--p) * (100% - 64px)); width: 64px; height: 64px; transition: left .5s; }
+.pbar .lion img { width: 100%; height: 100%; object-fit: contain; object-position: bottom; transform: scaleX(-1); }
 .lion.jump { animation: hop .5s; }
-.pbar .prog { flex: 1; }
 .win-lion { width: 132px; height: 132px; margin: -86px auto -6px; animation: hop .7s .3s; }
 .win .box { margin-top: 60px; }
-.prog { height: 22px; border-radius: 12px; background: var(--cloud); box-shadow: inset 0 2px 0 rgba(74,52,38,.08); overflow: hidden; }
-.prog i { display: block; height: 100%; background: var(--sun); transition: width .3s; }
 .gbody { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 20px 0 8px; }
-.ask { text-align: center; background: var(--cloud); border-radius: var(--r-card); padding: 12px 22px 14px; box-shadow: var(--soft); max-width: 100%; }
+/* Станция: красная крыша на двух столбах, под ней табличка задания */
+.station { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; padding: 0 22px 14px; }
+.station::before, .station::after { content: ""; position: absolute; top: 18px; bottom: 0; width: 12px; border-radius: 4px; background: var(--wood); box-shadow: inset -3px 0 0 var(--wood-dark); }
+.station::before { left: 14px; }
+.station::after { right: 14px; }
+.roof {
+  position: relative; z-index: 1; display: block; width: 100%; height: 44px; margin-bottom: 12px;
+  background: radial-gradient(circle at 50% 0, var(--roof) 0 13px, transparent 14px) 0 100% / 28px 14px repeat-x, linear-gradient(var(--roof), var(--roof-dark)) 0 0 / 100% 32px no-repeat;
+  border-radius: 14px 14px 0 0;
+}
+.ask { position: relative; z-index: 1; text-align: center; background: #FFF9EC; border: 5px solid var(--wood); border-radius: 20px; padding: 10px 18px 12px; box-shadow: var(--soft); max-width: 100%; }
 .ask b { display: block; font-weight: 900; font-size: clamp(24px, 7vw, 32px); line-height: 1.15; overflow-wrap: anywhere; }
 .ask .ru { display: block; margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--mist); }
 .stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 26px; }
@@ -34,6 +47,13 @@
 .show.has-pic .lb { font-size: clamp(30px, 9vw, 42px); }
 .show.small .pic, .show.small > svg { width: clamp(76px, 24vw, 104px); height: auto; }
 .show.ok { background: var(--ok-soft); animation: hop .45s; }
+
+/* Плитки-ящики с грузом: борт синий, у гласной красный, у картинки жёлтый */
+.game .tile { border: 4px solid var(--blue); box-shadow: 0 6px 0 var(--blue-dark), var(--soft); }
+.game .tile:has(.v):not(:has(.c)) { border-color: var(--coral); box-shadow: 0 6px 0 var(--coral-dark), var(--soft); }
+.game .tile.p { border-color: var(--sun); box-shadow: 0 6px 0 var(--sun-dark), var(--soft); }
+.game button.tile:active { box-shadow: 0 1px 0 var(--blue-dark); }
+.game .show { border: 5px solid var(--wood); box-shadow: 0 6px 0 var(--wood-dark), var(--soft); }
 
 /* Сетка ответов: --cols колонок, плитки квадратные, неполный ряд по центру */
 .opts {
@@ -58,13 +78,21 @@
 /* Окошки для сборки слова */
 .slots { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; width: 100%; }
 .slot {
-  display: flex; align-items: center; justify-content: center;
-  width: min(68px, calc((100% - (var(--len) - 1) * 8px) / var(--len))); height: 76px;
-  border: 3px dashed var(--sun-dark); border-radius: 16px; background: rgba(255,255,255,.55);
+  --c: var(--sun); --d: var(--sun-dark);
+  position: relative; display: flex; align-items: center; justify-content: center;
+  width: min(68px, calc((100% - (var(--len) - 1) * 8px) / var(--len))); height: 70px; margin-bottom: 14px;
+  border-radius: 14px 14px 16px 16px; background: var(--c); box-shadow: inset 0 8px 0 #FFF1D6, inset 0 -7px 0 var(--d);
   color: var(--night); font-weight: 900; font-size: 40px; line-height: 1;
 }
+.slot:nth-child(4n+2) { --c: var(--plum); --d: var(--plum-dark); }
+.slot:nth-child(4n+3) { --c: var(--orange); --d: var(--orange-dark); }
+.slot:nth-child(4n+4) { --c: var(--pink); --d: var(--pink-dark); }
+.slot::before, .slot::after { content: ""; position: absolute; bottom: -11px; width: 20px; height: 20px; border-radius: 50%; background: radial-gradient(circle, var(--sun) 0 26%, var(--blue-dark) 29%); }
+.slot::before { left: 12%; }
+.slot::after { right: 12%; }
 .slots.k-word .slot { width: auto; min-width: 64px; height: 60px; padding: 0 12px; font-size: 26px; }
-.slot.filled { background: var(--cloud); border: var(--edge); }
+.slot.filled { background: var(--cloud); box-shadow: inset 0 8px 0 #FFF1D6, inset 0 0 0 5px var(--c), inset 0 -9px 0 var(--d); animation: pop .3s; }
+.slots { padding-bottom: 6px; background: linear-gradient(var(--steel), var(--steel)) 0 100% / 100% 5px no-repeat; }
 
 /* Склейка: начало + конец */
 .glue { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; }
@@ -75,7 +103,7 @@
 /* Да или нет */
 .read {
   width: 100%; padding: 14px 16px; text-align: center;
-  background: var(--cloud); color: var(--night); border: var(--edge); border-radius: 22px;
+  background: var(--cloud); color: var(--night); border: 5px solid var(--wood); border-radius: 22px;
   font-weight: 900; font-size: clamp(24px, 7.5vw, 32px); line-height: 1.5;
 }
 .read button { background: none; border: 0; padding: 0 3px; border-radius: 8px; font: inherit; line-height: inherit; min-height: 44px; }
