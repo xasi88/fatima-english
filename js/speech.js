@@ -1,6 +1,4 @@
 // Голос телефона (английский) и короткие тоны верно и неверно.
-import { LETTER } from "./words.js?v=aed412bb";
-
 let voice = null;
 function pickVoice() {
   const all = speechSynthesis.getVoices();
@@ -21,13 +19,6 @@ export function say(text, rate = 0.8) {
   if (voice) u.voice = voice;
   u.rate = rate; u.pitch = 1.1;
   speechSynthesis.speak(u);
-}
-
-// Буква: имя и звук через слово. «B. b, ball»
-export function sayLetter(ch) {
-  const l = ch.toLowerCase();
-  const info = LETTER[l];
-  say(info ? `${l.toUpperCase()}. ${l}, ${info[2]}` : l);
 }
 
 let ctx = null;

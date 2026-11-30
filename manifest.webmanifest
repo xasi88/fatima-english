@@ -1,8 +1,8 @@
 {
   "id": "/fatima-english/",
-  "name": "Fatima English: учимся читать играя",
+  "name": "Fatima English: учимся читать по-английски",
   "short_name": "Fatima English",
-  "description": "Игра для детей: читать по-английски на именах своей семьи. 10 островов, говорящие буквы.",
+  "description": "Игра для детей: английские буквы, звуки, слоги и слова. 20 уровней, говорящие буквы.",
   "lang": "ru",
   "start_url": "./",
   "scope": "./",
@@ -18,7 +18,7 @@
     { "src": "icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "shot-map.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Карта островов" },
+    { "src": "shot-home.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Четыре раздела" },
     { "src": "shot-game.png", "sizes": "390x844", "type": "image/png", "form_factor": "narrow", "label": "Говорящие буквы" }
   ]
 }

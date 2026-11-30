@@ -23,14 +23,6 @@
   --cloud: #FFFFFF;
   --mist: #6B6A8A;
 
-  /* для листов печати (старые имена) */
-  --ink: var(--night);
-  --paper: var(--cloud);
-  --sky: #EEF7FF;
-  --sky-dot: #C5DCF7;
-  --tomato: var(--coral);
-  --ocean: var(--blue);
-  --mint: var(--grass);
   --sun-soft: #FFF1C7;
 
   --font: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;

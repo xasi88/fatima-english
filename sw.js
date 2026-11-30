@@ -1,10 +1,10 @@
 // Работа без интернета. Свой кэш с приставкой проекта (скилл «Выкладка», 5).
-const CACHE = "fatima-english-v2";
+const CACHE = "fatima-english-v3";
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
-  "fonts/nunito.woff2", "css/vars.css", "css/app.css", "css/map.css", "css/game.css", "css/sheet.css",
-  "js/app.js", "js/screens.js", "js/store.js", "js/words.js", "js/lessons.js", "js/lessons-a.js",
-  "js/lessons-b.js", "js/levels.js", "js/play.js", "js/speech.js", "js/art.js", "js/install.js", "js/version.js",
+  "fonts/nunito.woff2", "css/vars.css", "css/app.css", "css/home.css", "css/game.css",
+  "js/app.js", "js/screens.js", "js/store.js", "js/data.js", "js/pics.js", "js/levels.js",
+  "js/play.js", "js/speech.js", "js/art.js", "js/install.js", "js/version.js",
 ];
 
 self.addEventListener("install", (e) => {
