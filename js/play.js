@@ -1,10 +1,10 @@
 // Экран игры: раунды уровня один за другим, яблоки в конце.
-import { buildLevel, sectionById } from "./levels.js?v=f73d0203";
-import { paint, esc, shuffle } from "./data.js?v=f73d0203";
-import { pic } from "./pics.js?v=f73d0203";
-import { say, ding, bonk, fanfare } from "./speech.js?v=f73d0203";
-import { apple, speaker, close, arrow } from "./art.js?v=f73d0203";
-import { finishLevel } from "./store.js?v=f73d0203";
+import { buildLevel, sectionById, levelCount } from "./levels.js?v=2c2adee7";
+import { paint, esc, shuffle } from "./data.js?v=2c2adee7";
+import { pic } from "./pics.js?v=2c2adee7";
+import { say, ding, bonk, fanfare } from "./speech.js?v=2c2adee7";
+import { apple, speaker, close, arrow } from "./art.js?v=2c2adee7";
+import { finishLevel } from "./store.js?v=2c2adee7";
 
 let S = null; // состояние игры
 let root = null;
@@ -34,7 +34,7 @@ function bad(el) {
 
 // Содержимое плитки: картинка и (или) надпись.
 const lb = (t) => `<span class="lb">${paint(t)}</span>`;
-const face = (o) => `${o.pic ? pic(o.pic) : ""}${o.label ? `<span class="lb">${paint(o.label)}</span>` : ""}`;
+const face = (o) => (o.pic || o.label ? `${o.pic ? pic(o.pic) : ""}${o.label ? `<span class="lb">${paint(o.label)}</span>` : ""}` : speaker);
 const cols = (n) => (n === 4 ? 2 : Math.min(n, 3));
 
 function draw(talk = true) {
@@ -56,7 +56,7 @@ function draw(talk = true) {
 function grid(items, kind, attr) {
   const big = items.some((o) => o.pic && o.label) ? " card" : "";
   return `<div class="opts k-${kind}${big}" style="--cols:${cols(items.length)}">${items.map((o, i) =>
-    `<button class="tile${o.pic && !o.label ? " p" : ""}" ${attr(i)} aria-label="${esc(o.label || o.say || "")}">${face(o)}</button>`).join("")}</div>`;
+    `<button class="tile${o.pic && !o.label ? " p" : ""}" style="--n:${Math.max(4, (o.label || "").length)}" ${attr(i)} aria-label="${esc(o.label || o.say || "")}">${face(o)}</button>`).join("")}</div>`;
 }
 
 function body(r) {
@@ -75,18 +75,23 @@ function body(r) {
     return `<div class="pair">${row(big, "big", (l) => l.toUpperCase())}${row(small, "small", (l) => l)}</div>`;
   }
   if (r.t === "build" || r.t === "order") {
-    const list = r.t === "build" ? [...r.word] : r.words;
+    const list = r.t === "build" ? r.parts : r.words;
     const slots = list.map((x, i) => `<span class="slot${i < S.step ? " filled" : ""}">${i < S.step ? paint(x) : ""}</span>`).join("");
     const show = r.t === "build" ? `<button class="show has-pic small" data-a="show">${r.pic ? pic(r.pic) : speaker}</button>` : "";
-    const tiles = r.tiles.map((t, k) => `<button class="tile${t.i < S.step ? " gone" : ""}" data-a="part" data-k="${k}">${lb(t.x)}</button>`).join("");
-    const kind = r.t === "order" ? "word" : "letter";
+    const tiles = r.tiles.map((t, k) => `<button class="tile${t.i < S.step ? " gone" : ""}" style="--n:${Math.max(4, t.x.length)}" data-a="part" data-k="${k}">${lb(t.x)}</button>`).join("");
+    const kind = r.t === "order" || list.some((x) => x.length > 2) ? "word" : "letter"; // слог pump: плитка как у слова
     return `${show}<div class="slots k-${kind}" style="--len:${list.length}">${slots}</div>
       <div class="opts k-${kind}${r.t === "order" ? " flow" : ""}" style="--cols:${Math.min(r.tiles.length, 4)}">${tiles}</div>`;
   }
   if (r.t === "glue") {
     if (S.step) return `<div class="show has-pic">${face({ pic: r.pic, label: r.word })}</div>`;
-    return `<div class="glue"><span class="tile">${lb(r.on)}</span><span class="plus" aria-hidden="true">·</span><span class="tile">${lb(r.rime)}</span></div>
+    const gt = (t) => `<span class="tile${t.length > 2 ? " long" : ""}">${lb(t)}</span>`;
+    return `<div class="glue">${gt(r.on)}<span class="plus" aria-hidden="true">·</span>${gt(r.rime)}</div>
       <button class="b3 sun blend" data-a="blend">${arrow}<span>Blend!</span></button>`;
+  }
+  if (r.t === "read") {
+    const words = r.words.map((w, i) => `<button class="${S.done.has(i) ? "on" : ""}" data-a="rword" data-i="${i}">${paint(w)}</button>`).join(" ");
+    return `<div class="read big">${words}</div>`;
   }
   if (r.t === "yn") {
     const words = r.text.split(" ").map((w) => `<button data-a="word" data-w="${esc(w.replace(/[^\w']/g, ""))}">${paint(w)}</button>`).join(" ");
@@ -104,7 +109,7 @@ function win() {
   const colors = ["#FF6B57", "#FFC531", "#6CC24A", "#4C9BF5", "#9B6BF2", "#fff"];
   const conf = Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${colors[i % 6]};border-radius:${i % 2 ? "50%" : "3px"};animation-delay:${(i % 9) * 0.08}s"></i>`).join("");
   const sec = sectionById(S.sec);
-  const nextBtn = S.n < 5 ? `<a class="b3 wide" href="#/play/${S.sec}/${S.n + 1}">Дальше: уровень ${S.n + 1}</a>` : `<a class="b3 wide" href="#/">Другой раздел</a>`;
+  const nextBtn = S.n < levelCount(S.sec) ? `<a class="b3 wide" href="#/play/${S.sec}/${S.n + 1}">Дальше: уровень ${S.n + 1}</a>` : `<a class="b3 wide" href="#/">Другой раздел</a>`;
   root.insertAdjacentHTML("beforeend", `<div class="win" role="dialog" aria-label="Уровень пройден"><div class="confetti">${conf}</div><div class="box">
     <img class="win-lion" src="img/lev-rad.webp" alt="" draggable="false">
     <h2>${apples === 3 ? "Excellent!" : "Well done!"}</h2>
@@ -146,7 +151,7 @@ export function onPlayClick(e) {
     } else { bad(b); S.sel = null; root.querySelectorAll('[data-a="big"]').forEach((x) => x.classList.remove("sel")); }
   } else if (a === "part") {
     const t = r.tiles[b.dataset.k];
-    const want = (r.t === "build" ? [...r.word] : r.words)[S.step];
+    const want = (r.t === "build" ? r.parts : r.words)[S.step];
     if (t.x === want && t.i >= S.step) {
       ding(); S.step++;
       if (r.t === "order") say(t.x);
@@ -161,6 +166,11 @@ export function onPlayClick(e) {
         draw(false);
       }
     } else bad(b);
+  } else if (a === "rword") {
+    const i = Number(b.dataset.i);
+    if (i !== S.done.size) { bad(b); return true; } // читаем слева направо
+    say(r.words[i]); b.classList.add("on"); S.done.add(i);
+    if (S.done.size === r.words.length) { good(); setTimeout(() => say(r.text), 700); next(2600); }
   } else if (a === "blend") {
     S.step = 1; draw(false); good(root.querySelector(".show"));
     setTimeout(() => say(r.word), 200); next(1900);

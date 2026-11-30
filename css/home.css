@@ -32,6 +32,11 @@
 .w-sounds { background-image: url("../img/vagon-sounds.webp"); }
 .w-syllables { background-image: url("../img/vagon-syllables.webp"); }
 .w-words { background-image: url("../img/vagon-words.webp"); }
+/* Вагон «Сложные звуки»: пока вагон звуков другого цвета, свой рисунок Codex позже */
+.w-digraphs::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("../img/vagon-sounds.webp") center / 100% 100% no-repeat; filter: hue-rotate(150deg) saturate(1.1); }
+.wname small { margin-left: 6px; font-size: .6em; color: var(--mist); }
+.teacher { margin: -4px 0 6px; text-align: center; font-weight: 900; font-size: 18px; color: var(--coral-dark); }
+.lvl.cur { box-shadow: 0 0 0 4px var(--sun), var(--soft); }
 .wname {
   position: absolute; left: 8%; right: 8%; top: 0; height: 44px;
   display: flex; align-items: center; justify-content: center;
@@ -61,7 +66,7 @@ a.okno:active, .wname:active { transform: translateY(3px); }
 .hhead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
 .hhead > :first-child { justify-self: start; }
 .hhead > :last-child { justify-self: end; }
-.hhead h1 { color: var(--cloud); font-weight: 900; font-size: 28px; line-height: 1.15; text-align: center; text-shadow: 0 3px 0 rgba(47,122,214,.55); }
+.hhead h1 { min-width: 0; overflow-wrap: anywhere; color: var(--cloud); font-weight: 900; font-size: clamp(22px, 7vw, 28px); line-height: 1.15; text-align: center; text-shadow: 0 3px 0 rgba(47,122,214,.55); }
 .sect .lead { margin-top: 14px; margin-bottom: 22px; }
 .lvls { display: flex; flex-direction: column; gap: 18px; }
 .lvl {

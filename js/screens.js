@@ -1,27 +1,34 @@
 // Экраны: главный (поезд из 4 вагонов) и раздел (5 уровней с названиями).
-import { SECTIONS, sectionById } from "./levels.js?v=f73d0203";
-import { applesOf, isOpen, totalApples } from "./store.js?v=f73d0203";
-import { esc, paint } from "./data.js?v=f73d0203";
-import { apple, lock, back } from "./art.js?v=f73d0203";
-import { VERSION } from "./version.js?v=f73d0203";
+import { SECTIONS, sectionById, levelCount } from "./levels.js?v=2c2adee7";
+import { applesOf, isOpen, totalApples, doneCount } from "./store.js?v=2c2adee7";
+import { esc, paint } from "./data.js?v=2c2adee7";
+import { apple, lock, back } from "./art.js?v=2c2adee7";
+import { VERSION } from "./version.js?v=2c2adee7";
 
 const chip = () => `<span class="chip" aria-label="Яблок: ${totalApples()}">${apple(true)}<b>${totalApples()}</b></span>`;
 
-// Главный экран: поезд. Паровоз со львёнком, 4 вагона-раздела, 5 окошек-уровней в каждом.
-function okno(id, n) {
-  const got = applesOf(id, n), open = isOpen(id, n);
-  if (got) return `<a class="okno done" href="#/play/${id}/${n}" aria-label="Уровень ${n}: пройден">${apple(true)}</a>`;
-  if (open) return `<a class="okno now" href="#/play/${id}/${n}" aria-label="Уровень ${n}: играть">${n}</a>`;
-  return `<span class="okno lock" aria-label="Уровень ${n} закрыт">${n}</span>`;
+// Главный экран: поезд. Паровоз со львёнком, 5 вагонов-разделов.
+// В вагоне 5 окошек: текущий уровень и соседние. В окошке буква или звук уровня.
+function okno(s, n) {
+  const got = applesOf(s.id, n), open = isOpen(s.id, n), t = esc(s.short[n - 1]);
+  if (got) return `<a class="okno done" href="#/play/${s.id}/${n}" aria-label="Уровень ${n}: пройден">${apple(true)}</a>`;
+  if (open) return `<a class="okno now" href="#/play/${s.id}/${n}" aria-label="Уровень ${n}: играть">${t}</a>`;
+  return `<span class="okno lock" aria-label="Уровень ${n} закрыт">${t}</span>`;
+}
+function okna(s) {
+  const all = levelCount(s.id), cur = Math.min(all, doneCount(s.id) + 1);
+  const from = Math.max(1, Math.min(all - 4, cur - 1));
+  return Array.from({ length: Math.min(5, all) }, (_, k) => okno(s, from + k)).join("");
 }
 
 export function homeScreen() {
   const wagons = SECTIONS.map((s) => `<div class="row"><div class="wagon w-${s.id}">
-      <a class="wname" href="#/s/${s.id}" aria-label="${esc(s.ru)}: уровни">${esc(s.ru)}</a>
-      <div class="okna">${[1, 2, 3, 4, 5].map((n) => okno(s.id, n)).join("")}</div></div></div>`).join("");
+      <a class="wname" href="#/s/${s.id}" aria-label="${esc(s.ru)}: все уровни">${esc(s.ru)} <small>${doneCount(s.id)}/${levelCount(s.id)}</small></a>
+      <div class="okna">${okna(s)}</div></div></div>`).join("");
   return `<section class="home">
     <header class="top"><h1>Fatima English</h1>${chip()}</header>
-    <p class="lead">Нажми окошко в вагоне и играй</p>
+    <p class="teacher">Школа чтения учителя Фатимы</p>
+    <p class="lead">Едем по порядку: буквы, звуки, слоги, слова. Нажми окошко и играй</p>
     <div class="line"><svg class="rails" aria-hidden="true"></svg>
       <div class="row loco"><img class="engine" src="img/parovoz.webp" alt="" draggable="false"></div>
       ${wagons}
@@ -61,12 +68,13 @@ export function drawRails(root) {
 export function sectionScreen(id) {
   const s = sectionById(id);
   if (!s) return null;
+  const cur = doneCount(id) + 1;
   const levels = s.names.map((name, k) => {
     const n = k + 1, open = isOpen(id, n), got = applesOf(id, n);
     const apples = `<span class="apples">${[1, 2, 3].map((a) => apple(a <= got)).join("")}</span>`;
     const inner = `<span class="num">${open ? n : lock}</span><span class="txt"><b>Уровень ${n}</b><span>${paint(name)}</span></span>${apples}`;
     return open
-      ? `<a class="lvl${got ? " done" : ""}" href="#/play/${id}/${n}">${inner}</a>`
+      ? `<a class="lvl${got ? " done" : ""}${n === cur ? " cur" : ""}" href="#/play/${id}/${n}">${inner}</a>`
       : `<span class="lvl lock" aria-label="Уровень ${n} закрыт: сначала пройдите уровень ${n - 1}">${inner}</span>`;
   }).join("");
   return `<section class="sect ${s.color}">

@@ -1,10 +1,10 @@
 // Маршруты: #/ главный, #/s/раздел уровни, #/play/раздел/n игра.
-import { homeScreen, sectionScreen, drawRails } from "./screens.js?v=f73d0203";
-import { startLevel, onPlayClick } from "./play.js?v=f73d0203";
-import { sectionById } from "./levels.js?v=f73d0203";
-import { isOpen, resetAll } from "./store.js?v=f73d0203";
-import { install, showInstallButtons } from "./install.js?v=f73d0203";
-import { esc } from "./data.js?v=f73d0203";
+import { homeScreen, sectionScreen, drawRails } from "./screens.js?v=2c2adee7";
+import { startLevel, onPlayClick } from "./play.js?v=2c2adee7";
+import { sectionById, levelCount } from "./levels.js?v=2c2adee7";
+import { isOpen, resetAll } from "./store.js?v=2c2adee7";
+import { install, showInstallButtons } from "./install.js?v=2c2adee7";
+import { esc } from "./data.js?v=2c2adee7";
 
 const root = document.getElementById("app");
 
@@ -15,7 +15,7 @@ function render() {
   else if (page === "s") html = sectionScreen(id);
   else if (page === "play") {
     const k = Number(n);
-    if (sectionById(id) && k >= 1 && k <= 5 && isOpen(id, k)) { startLevel(root, id, k); scrollTo(0, 0); return; }
+    if (sectionById(id) && k >= 1 && k <= levelCount(id) && isOpen(id, k)) { startLevel(root, id, k); scrollTo(0, 0); return; }
   }
   if (html === null) { location.replace("#/"); return; }
   root.innerHTML = html;
