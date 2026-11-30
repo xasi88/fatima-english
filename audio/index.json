@@ -1,0 +1,832 @@
+{
+"clips": {
+"letter:a": {
+"f": "letter-a.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-a-stressed.ogg"
+},
+"letter:b": {
+"f": "letter-b.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-bee.ogg"
+},
+"letter:c": {
+"f": "letter-c.mp3",
+"author": "Speaker: Vealhurl\nRecorder: Vealhurl",
+"license": "CC0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-cee.wav"
+},
+"letter:d": {
+"f": "letter-d.mp3",
+"author": "Speaker: Vealhurl\nRecorder: Vealhurl",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-dee.wav"
+},
+"letter:e": {
+"f": "letter-e.mp3",
+"author": "Logictheo",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-e.ogg"
+},
+"letter:f": {
+"f": "letter-f.mp3",
+"author": "Speaker: Vealhurl\nRecorder: Vealhurl",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-ef.wav"
+},
+"letter:g": {
+"f": "letter-g.mp3",
+"author": "Speaker: Vealhurl\nRecorder: Vealhurl",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-gee2.wav"
+},
+"letter:h": {
+"f": "letter-h.mp3",
+"author": "Speaker: Vealhurl\nRecorder: Vealhurl",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-aitch.wav"
+},
+"letter:i": {
+"f": "letter-i.mp3",
+"author": "Geoff Sebastian (Geoff Sebastian)",
+"license": "Public domain",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-i.ogg"
+},
+"letter:j": {
+"f": "letter-j.mp3",
+"author": "Commander Keane",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-au-jay.ogg"
+},
+"letter:k": {
+"f": "letter-k.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-kay.ogg"
+},
+"letter:l": {
+"f": "letter-l.mp3",
+"author": "Persent101",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-el.ogg"
+},
+"letter:m": {
+"f": "letter-m.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-em.ogg"
+},
+"letter:n": {
+"f": "letter-n.mp3",
+"author": "Speaker: Vealhurl\nRecorder: Vealhurl",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-en3.wav"
+},
+"letter:o": {
+"f": "letter-o.mp3",
+"author": "Twocs",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-o.ogg"
+},
+"letter:p": {
+"f": "letter-p.mp3",
+"author": "Speaker: Vealhurl\nRecorder: Vealhurl",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-pee.wav"
+},
+"letter:q": {
+"f": "letter-q.mp3",
+"author": "EncycloPetey",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-queue.ogg"
+},
+"letter:r": {
+"f": "letter-r.mp3",
+"author": "Speaker: Persent101\nRecorder: Persent101",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Persent101-ar.wav"
+},
+"letter:s": {
+"f": "letter-s.mp3",
+"author": "Speaker: Vealhurl\nRecorder: Vealhurl",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-ess.wav"
+},
+"letter:t": {
+"f": "letter-t.mp3",
+"author": "Speaker: Vealhurl\nRecorder: Vealhurl",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Vealhurl-tee.wav"
+},
+"letter:u": {
+"f": "letter-u.mp3",
+"author": "Twocs",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-u.ogg"
+},
+"letter:v": {
+"f": "letter-v.mp3",
+"author": "Commander Keane",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-au-vee.ogg"
+},
+"letter:w": {
+"f": "letter-w.mp3",
+"author": "Paul2520",
+"license": "CC BY 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-double-u.oga"
+},
+"letter:x": {
+"f": "letter-x.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-ex.ogg"
+},
+"letter:y": {
+"f": "letter-y.mp3",
+"author": "Speaker: Naomi Persephone Amethyst\nRecorder: NaomiAmethyst",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Naomi_Persephone_Amethyst_(NaomiAmethyst)-wye.wav"
+},
+"letter:z": {
+"f": "letter-z.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-zee.ogg"
+},
+"apple": {
+"f": "apple.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-apple.ogg"
+},
+"ball": {
+"f": "ball.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-ball.ogg"
+},
+"cat": {
+"f": "cat.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-cat.ogg"
+},
+"dog": {
+"f": "dog.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-dog.ogg"
+},
+"egg": {
+"f": "egg.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-egg.ogg"
+},
+"fish": {
+"f": "fish.mp3",
+"author": "",
+"license": "Public domain",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-fish.ogg"
+},
+"gift": {
+"f": "gift.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-gift.ogg"
+},
+"hat": {
+"f": "hat.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-hat.ogg"
+},
+"ink": {
+"f": "ink.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-ink.ogg"
+},
+"jam": {
+"f": "jam.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-jam.ogg"
+},
+"kite": {
+"f": "kite.mp3",
+"author": "Mx. Granger",
+"license": "CC0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-kite.ogg"
+},
+"leaf": {
+"f": "leaf.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-leaf.ogg"
+},
+"moon": {
+"f": "moon.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-moon.ogg"
+},
+"nut": {
+"f": "nut.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-nut.ogg"
+},
+"orange": {
+"f": "orange.mp3",
+"author": "Speaker: Back ache\nRecorder: Back ache",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-ORANGE.wav"
+},
+"pig": {
+"f": "pig.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-pig.ogg"
+},
+"queen": {
+"f": "queen.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-queen.ogg"
+},
+"rain": {
+"f": "rain.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-rain.ogg"
+},
+"sun": {
+"f": "sun.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-son.ogg"
+},
+"tree": {
+"f": "tree.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-tree.ogg"
+},
+"umbrella": {
+"f": "umbrella.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-umbrella.ogg"
+},
+"van": {
+"f": "van.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-van.ogg"
+},
+"web": {
+"f": "web.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-web.ogg"
+},
+"box": {
+"f": "box.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-box.ogg"
+},
+"yo-yo": {
+"f": "yo-yo.mp3",
+"author": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-yo-yo.ogg"
+},
+"zip": {
+"f": "zip.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-zip.ogg"
+},
+"bat": {
+"f": "bat.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-bat.ogg"
+},
+"mat": {
+"f": "mat.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-mat.ogg"
+},
+"rat": {
+"f": "rat.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-rat.ogg"
+},
+"sat": {
+"f": "sat.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-sat.ogg"
+},
+"can": {
+"f": "can.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-can.ogg"
+},
+"fan": {
+"f": "fan.mp3",
+"author": "Speaker: Aquild\nRecorder: Aquild",
+"license": "CC BY 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Aquild-fan.wav"
+},
+"pan": {
+"f": "pan.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-pan.ogg"
+},
+"man": {
+"f": "man.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-man.ogg"
+},
+"ran": {
+"f": "ran.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-ran.ogg"
+},
+"sit": {
+"f": "sit.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-sit.ogg"
+},
+"hit": {
+"f": "hit.mp3",
+"author": "",
+"license": "Public domain",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-hit.ogg"
+},
+"bit": {
+"f": "bit.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-bit.ogg"
+},
+"fit": {
+"f": "fit.mp3",
+"author": "Dvortygirl",
+"license": "Public domain",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-fit.ogg"
+},
+"kit": {
+"f": "kit.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-kit.ogg"
+},
+"pit": {
+"f": "pit.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-pit.ogg"
+},
+"pin": {
+"f": "pin.mp3",
+"author": "",
+"license": "Public domain",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-pin.ogg"
+},
+"bin": {
+"f": "bin.mp3",
+"author": "",
+"license": "Public domain",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-bin.ogg"
+},
+"fin": {
+"f": "fin.mp3",
+"author": "",
+"license": "Public domain",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-fin.ogg"
+},
+"tin": {
+"f": "tin.mp3",
+"author": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-tin.ogg"
+},
+"win": {
+"f": "win.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-win.ogg"
+},
+"bed": {
+"f": "bed.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-bed.ogg"
+},
+"red": {
+"f": "red.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-red.ogg"
+},
+"fed": {
+"f": "fed.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-fed.ogg"
+},
+"led": {
+"f": "led.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-led.ogg"
+},
+"ten": {
+"f": "ten.mp3",
+"author": "No machine-readable author provided. TheDaveRoss assumed (based on copyright claims).",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-ten.ogg"
+},
+"hen": {
+"f": "hen.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-hen.ogg"
+},
+"pen": {
+"f": "pen.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-pen.ogg"
+},
+"den": {
+"f": "den.mp3",
+"author": "Neskaya",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-den.ogg"
+},
+"top": {
+"f": "top.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-top.ogg"
+},
+"hop": {
+"f": "hop.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-hop.ogg"
+},
+"mop": {
+"f": "mop.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-mop.ogg"
+},
+"pop": {
+"f": "pop.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-pop.ogg"
+},
+"hot": {
+"f": "hot.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-hot.ogg"
+},
+"pot": {
+"f": "pot.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-pot.ogg"
+},
+"dot": {
+"f": "dot.mp3",
+"author": "",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-dot.ogg"
+},
+"not": {
+"f": "not.mp3",
+"author": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-not.ogg"
+},
+"got": {
+"f": "got.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-got.ogg"
+},
+"bug": {
+"f": "bug.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-bug.ogg"
+},
+"hug": {
+"f": "hug.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-hug.ogg"
+},
+"mug": {
+"f": "mug.mp3",
+"author": "No machine-readable author provided. Dvortygirl assumed (based on copyright claims).",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-mug.ogg"
+},
+"rug": {
+"f": "rug.mp3",
+"author": "Commander Keane",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-au-rug.ogg"
+},
+"jug": {
+"f": "jug.mp3",
+"author": "Commander Keane",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-au-jug.ogg"
+},
+"bun": {
+"f": "bun.mp3",
+"author": "Commander Keane",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-au-bun.ogg"
+},
+"fun": {
+"f": "fun.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-fun.ogg"
+},
+"run": {
+"f": "run.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-run.ogg"
+},
+"bag": {
+"f": "bag.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-bag.ogg"
+},
+"map": {
+"f": "map.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-map.ogg"
+},
+"fox": {
+"f": "fox.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-fox.ogg"
+},
+"bus": {
+"f": "bus.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-bus.ogg"
+},
+"cup": {
+"f": "cup.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-cup.ogg"
+},
+"and": {
+"f": "and.mp3",
+"author": "",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-ham-and-eggs.ogg"
+},
+"see": {
+"f": "see.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-see.ogg"
+},
+"the": {
+"f": "the.mp3",
+"author": "Speaker: Back ache\nRecorder: Back ache",
+"license": "CC BY-SA 4.0",
+"src": "https://commons.wikimedia.org/wiki/File:LL-Q1860_(eng)-Back_ache-The.wav"
+},
+"yes": {
+"f": "yes.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-yes.ogg"
+},
+"i": {
+"f": "i.mp3",
+"author": "",
+"license": "Public domain",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-I.ogg"
+},
+"a": {
+"f": "a.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-a-stressed.ogg"
+},
+"is": {
+"f": "is.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-is.ogg"
+},
+"my": {
+"f": "my.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-my.ogg"
+},
+"it": {
+"f": "it.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-it.ogg"
+},
+"we": {
+"f": "we.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-we.ogg"
+},
+"go": {
+"f": "go.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-go.ogg"
+},
+"to": {
+"f": "to.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-two.ogg"
+},
+"in": {
+"f": "in.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-in.ogg"
+},
+"on": {
+"f": "on.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-on.ogg"
+},
+"no": {
+"f": "no.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-no.ogg"
+},
+"up": {
+"f": "up.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-up.ogg"
+},
+"excellent": {
+"f": "excellent.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-excellent.ogg"
+},
+"this": {
+"f": "this.mp3",
+"author": "",
+"license": "Public domain",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-this.ogg"
+},
+"big": {
+"f": "big.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-big.ogg"
+},
+"like": {
+"f": "like.mp3",
+"author": "Dvortygirl",
+"license": "CC BY-SA 3.0",
+"src": "https://commons.wikimedia.org/wiki/File:En-us-like.ogg"
+},
+"i see a bus": {
+"f": "i-see-a-bus.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/9230035"
+},
+"this is a pig": {
+"f": "this-is-a-pig.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/9178527"
+},
+"my dog is big": {
+"f": "my-dog-is-big.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/3188279"
+},
+"the sun is up": {
+"f": "the-sun-is-up.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/281047"
+},
+"this is a hat": {
+"f": "this-is-a-hat.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/9190650"
+},
+"i see a tree": {
+"f": "i-see-a-tree.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/11760637"
+},
+"this is a fox": {
+"f": "this-is-a-fox.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/9192686"
+},
+"my cat is big": {
+"f": "my-cat-is-big.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/9546155"
+},
+"this is a ball": {
+"f": "this-is-a-ball.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/12105514"
+},
+"i like fish": {
+"f": "i-like-fish.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/256891"
+},
+"i can go": {
+"f": "i-can-go.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/3092548"
+},
+"i can run": {
+"f": "i-can-run.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/1173661"
+},
+"go to bed": {
+"f": "go-to-bed.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/2649250"
+},
+"i see a box": {
+"f": "i-see-a-box.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/8909273"
+},
+"this is a pen": {
+"f": "this-is-a-pen.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/55842"
+},
+"well done": {
+"f": "well-done.mp3",
+"author": "CK",
+"license": "CC BY-NC-ND 3.0",
+"src": "https://tatoeba.org/sentences/show/464478"
+}
+}
+}

@@ -2,21 +2,23 @@
 .game {
   min-height: 100vh; min-height: 100dvh;
   display: flex; flex-direction: column;
-  background: var(--plum); color: #fff;
+  background: var(--cream); color: var(--night);
   padding: calc(12px + env(safe-area-inset-top)) 16px calc(20px + env(safe-area-inset-bottom));
 }
-.game.s-letters { background: var(--coral); }
-.game.s-sounds { background: var(--blue); }
-.game.s-syllables { background: var(--plum); }
-.game.s-words { background: var(--grass-dark); }
 .ghead, .gbody { width: 100%; max-width: 480px; margin-left: auto; margin-right: auto; }
 .ghead { display: grid; grid-template-columns: var(--tap) minmax(0, 1fr) var(--tap); align-items: center; gap: 12px; }
-.prog { height: 22px; border: var(--edge); border-radius: 12px; background: rgba(255,255,255,.35); overflow: hidden; }
+.pbar { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.lion { width: 52px; height: 52px; flex: none; }
+.lion.jump { animation: hop .5s; }
+.pbar .prog { flex: 1; }
+.win-lion { width: 132px; height: 132px; margin: -86px auto -6px; animation: hop .7s .3s; }
+.win .box { margin-top: 60px; }
+.prog { height: 22px; border-radius: 12px; background: var(--cloud); box-shadow: inset 0 2px 0 rgba(74,52,38,.08); overflow: hidden; }
 .prog i { display: block; height: 100%; background: var(--sun); transition: width .3s; }
 .gbody { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 20px 0 8px; }
-.ask { text-align: center; }
+.ask { text-align: center; background: var(--cloud); border-radius: var(--r-card); padding: 12px 22px 14px; box-shadow: var(--soft); max-width: 100%; }
 .ask b { display: block; font-weight: 900; font-size: clamp(24px, 7vw, 32px); line-height: 1.15; overflow-wrap: anywhere; }
-.ask .ru { display: block; margin-top: 6px; font-size: 15px; font-weight: 700; opacity: .9; }
+.ask .ru { display: block; margin-top: 6px; font-size: 15px; font-weight: 700; color: var(--mist); }
 .stage { width: 100%; display: flex; flex-direction: column; align-items: center; gap: 26px; }
 
 /* Главная плитка задания: буква, картинка или слово */
@@ -24,14 +26,14 @@
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
   min-width: 132px; min-height: 120px; max-width: 100%; padding: 12px 22px;
   background: var(--cloud); color: var(--night); border: var(--edge); border-radius: 26px;
-  box-shadow: 0 6px 0 rgba(35,32,70,.3), 0 6px 0 3px var(--night);
+  box-shadow: 0 6px 0 rgba(232,163,21,.3), var(--soft);
   font-weight: 900; line-height: 1; white-space: nowrap;
 }
 .show .lb { font-size: clamp(44px, 15vw, 72px); }
 .show .pic { width: clamp(96px, 32vw, 140px); height: auto; }
 .show.has-pic .lb { font-size: clamp(30px, 9vw, 42px); }
 .show.small .pic, .show.small > svg { width: clamp(76px, 24vw, 104px); height: auto; }
-.show.ok { background: #DDF7D2; animation: hop .45s; }
+.show.ok { background: var(--ok-soft); animation: hop .45s; }
 
 /* Сетка ответов: --cols колонок, плитки квадратные, неполный ряд по центру */
 .opts {
@@ -58,7 +60,7 @@
 .slot {
   display: flex; align-items: center; justify-content: center;
   width: min(68px, calc((100% - (var(--len) - 1) * 8px) / var(--len))); height: 76px;
-  border: 3px dashed rgba(255,255,255,.8); border-radius: 16px; background: rgba(255,255,255,.14);
+  border: 3px dashed var(--sun-dark); border-radius: 16px; background: rgba(255,255,255,.55);
   color: var(--night); font-weight: 900; font-size: 40px; line-height: 1;
 }
 .slots.k-word .slot { width: auto; min-width: 64px; height: 60px; padding: 0 12px; font-size: 26px; }
@@ -84,7 +86,7 @@
 .win {
   position: fixed; inset: 0; z-index: 30;
   display: flex; align-items: center; justify-content: center; padding: 20px;
-  background: rgba(35,32,70,.55);
+  background: rgba(74,52,38,.45);
 }
 .win .box {
   position: relative; z-index: 2; display: flex; flex-direction: column; gap: 14px;

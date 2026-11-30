@@ -1,13 +1,13 @@
 // Экраны: главный (4 раздела) и раздел (5 уровней).
-import { SECTIONS, sectionById } from "./levels.js?v=1207db80";
-import { applesOf, isOpen, doneCount, totalApples } from "./store.js?v=1207db80";
-import { esc, paint } from "./data.js?v=1207db80";
-import { pic } from "./pics.js?v=1207db80";
-import { apple, lock, back } from "./art.js?v=1207db80";
-import { VERSION } from "./version.js?v=1207db80";
+import { SECTIONS, sectionById } from "./levels.js?v=ae771cd6";
+import { applesOf, isOpen, doneCount, totalApples } from "./store.js?v=ae771cd6";
+import { esc, paint } from "./data.js?v=ae771cd6";
+import { pic } from "./pics.js?v=ae771cd6";
+import { apple, lock, back } from "./art.js?v=ae771cd6";
+import { VERSION } from "./version.js?v=ae771cd6";
 
 const sample = (s) => s.sample.includes("+")
-  ? `<span class="lb">${s.sample.split("+").map(paint).join('<i class="plus">+</i>')}</span>`
+  ? `<span class="lb">${s.sample.split("+").map(paint).join('<i class="plus">·</i>')}</span>`
   : `${s.samplePic ? pic(s.samplePic) : ""}<span class="lb">${paint(s.sample)}</span>`;
 
 const chip = () => `<span class="chip" aria-label="Яблок: ${totalApples()}">${apple(true)}<b>${totalApples()}</b></span>`;
@@ -22,11 +22,12 @@ export function homeScreen() {
       <span class="sample">${sample(s)}</span></a>`;
   }).join("");
   return `<section class="home">
-    <header class="hhead"><span class="logo">${paint("Aa")}</span><h1>Fatima English</h1>${chip()}</header>
+    <header class="hhead"><img class="logo-lion" src="img/lev.webp" alt="" draggable="false"><h1>Fatima English</h1>${chip()}</header>
     <p class="lead">Учимся читать по-английски: от буквы до слова. Идите по порядку или начните с любого раздела.</p>
     <nav class="secs">${cards}</nav>
     <div class="foot">
       <button class="b3 white wide hide" data-act="install">Установить на телефон</button>
+      <button class="link" data-act="credits">Голоса и картинки</button>
       <button class="link" data-act="reset">Начать заново</button>
       <span class="ver">Версия ${VERSION}</span>
     </div>

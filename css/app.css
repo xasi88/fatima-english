@@ -4,7 +4,7 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   font: 700 17px/1.4 var(--font);
   color: var(--night);
-  background: var(--sea);
+  background: var(--cream);
   min-height: 100vh; min-height: 100dvh;
   overflow-x: hidden;
   overscroll-behavior: none;
@@ -14,6 +14,7 @@ body {
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: inherit; }
 svg { display: block; }
+.pic { display: block; aspect-ratio: 1; object-fit: contain; pointer-events: none; -webkit-user-drag: none; }
 .hide { display: none !important; }
 
 /* Объёмная кнопка */
@@ -24,16 +25,16 @@ svg { display: block; }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   background: var(--c); color: #fff;
   border: var(--edge); border-radius: var(--r);
-  box-shadow: 0 6px 0 var(--d), 0 6px 0 3px var(--night);
+  box-shadow: 0 5px 0 var(--d), var(--soft);
   font-weight: 900; font-size: 20px; line-height: 1.15; text-align: center; text-decoration: none;
   transition: transform .1s, box-shadow .1s;
 }
-.b3:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--d), 0 1px 0 3px var(--night); }
+.b3:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--d); }
 .b3:focus-visible, .tile:focus-visible, .sec:focus-visible, .lvl:focus-visible, .show:focus-visible { outline: 4px solid var(--sun); outline-offset: 4px; }
 .b3.coral { --c: var(--coral); --d: var(--coral-dark); }
 .b3.plum { --c: var(--plum); --d: var(--plum-dark); }
 .b3.sun { --c: var(--sun); --d: var(--sun-dark); color: var(--night); }
-.b3.white { --c: var(--cloud); --d: #C9C6E0; color: var(--night); }
+.b3.white { --c: var(--cloud); --d: var(--line); color: var(--night); }
 .b3.wide { width: 100%; }
 .b3.round { padding: 0; width: var(--tap); border-radius: 50%; }
 .b3 svg { width: 28px; height: 28px; flex: none; }
@@ -45,24 +46,15 @@ svg { display: block; }
   min-width: 0; padding: 8px;
   background: var(--cloud); color: var(--night);
   border: var(--edge); border-radius: var(--r-tile);
-  box-shadow: 0 6px 0 #C9C6E0, 0 6px 0 3px var(--night);
+  box-shadow: 0 6px 0 var(--line), var(--soft);
   font-weight: 900; line-height: 1; white-space: nowrap;
   transition: transform .12s, box-shadow .12s, background .2s;
 }
-button.tile:active { transform: translateY(5px); box-shadow: 0 1px 0 #C9C6E0, 0 1px 0 3px var(--night); }
-.tile.ok { background: #DDF7D2; animation: hop .45s; }
+button.tile:active { transform: translateY(5px); box-shadow: 0 1px 0 var(--line); }
+.tile.ok { background: var(--ok-soft); animation: hop .45s; }
 .tile.sel { background: var(--sun-soft); transform: translateY(-4px); }
 .tile.no { animation: shake .4s; }
 .tile.gone { visibility: hidden; }
-/* Глаза у буквы: живая буква (брендбук) */
-.k-letter .tile::before, .k-letter .tile::after {
-  content: ""; position: absolute; top: -11px; width: 17px; height: 17px;
-  border: 2.5px solid var(--night); border-radius: 50%;
-  background: radial-gradient(circle at 55% 60%, var(--night) 0 3.5px, #fff 4px);
-  animation: blink 5s infinite;
-}
-.k-letter .tile::before { right: 25px; }
-.k-letter .tile::after { right: 8px; }
 .v { color: var(--coral); }
 .c { color: var(--blue); }
 
@@ -81,7 +73,7 @@ button.tile:active { transform: translateY(5px); box-shadow: 0 1px 0 #C9C6E0, 0 
 
 /* Окно установки на iPhone */
 .sheet-modal {
-  position: fixed; inset: 0; z-index: 30; background: rgba(35,32,70,.55);
+  position: fixed; inset: 0; z-index: 30; background: rgba(74,52,38,.45);
   display: flex; align-items: flex-end; justify-content: center;
 }
 .sheet-modal .box {
@@ -92,6 +84,8 @@ button.tile:active { transform: translateY(5px); box-shadow: 0 1px 0 #C9C6E0, 0 
 .sheet-modal h2 { font-weight: 900; font-size: 24px; margin-bottom: 10px; }
 .sheet-modal ol { padding-left: 22px; margin: 8px 0 16px; font-size: 18px; }
 .sheet-modal li { margin: 6px 0; }
+.credits ol { max-height: 46vh; overflow-y: auto; font-size: 15px; font-weight: 700; }
+.credits a { color: var(--blue-dark); overflow-wrap: anywhere; }
 .hint { color: var(--mist); font-size: 15px; font-weight: 600; }
 
 @media (prefers-reduced-motion: reduce) {

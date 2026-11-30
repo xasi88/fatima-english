@@ -35,12 +35,13 @@ export const SIGHT_1 = "I a the is and see my it".split(" ");
 export const SIGHT_2 = "can we go to in on no yes up".split(" ");
 
 // Предложения с картинкой для «да или нет».
+// Предложения с живой записью (Tatoeba) и картинкой для «да или нет».
 export const SENTENCES = [
-  ["I see a cat.", "cat"], ["It is a dog.", "dog"], ["I see the sun.", "sun"],
-  ["It is a big bus.", "bus"], ["My hat is red.", "hat"], ["I see a fish.", "fish"],
-  ["It is a pig.", "pig"], ["I see a cup.", "cup"],
+  ["I see a bus.", "bus"], ["This is a pig.", "pig"], ["My dog is big.", "dog"], ["The sun is up.", "sun"],
+  ["This is a hat.", "hat"], ["I see a tree.", "tree"], ["This is a fox.", "fox"], ["My cat is big.", "cat"],
+  ["This is a ball.", "ball"], ["I like fish.", "fish"],
 ];
-export const ORDER = ["I see a cat.", "It is my dog.", "I can go.", "We see the sun.", "My cup is red."];
+export const ORDER = ["I can go.", "I can run.", "Go to bed.", "I see a box.", "This is a pen."];
 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 
@@ -48,6 +49,19 @@ export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "
 export function paint(word) {
   return [...word].map((ch) => /[a-z]/i.test(ch)
     ? `<span class="${VOWELS.includes(ch.toLowerCase()) ? "v" : "c"}">${ch}</span>` : esc(ch)).join("");
+}
+
+// Ключ записи: одна большая буква = название буквы, иначе текст без точки в конце.
+export function clipKey(text) {
+  const t = String(text).trim().replace(/[.!?]+$/, "");
+  return /^[A-Z]$/.test(t) ? "letter:" + t.toLowerCase() : t.toLowerCase();
+}
+// Какие записи прозвучат для текста: целиком или по частям «A. apple».
+export function partsOf(text, have) {
+  if (!text) return [];
+  const whole = clipKey(text);
+  if (have(whole)) return [whole];
+  return String(text).split(/[.:!?]\s+/).map(clipKey).filter(have);
 }
 
 export function seeded(seed) {

@@ -1,10 +1,10 @@
 // Экран игры: раунды уровня один за другим, яблоки в конце.
-import { buildLevel, sectionById } from "./levels.js?v=1207db80";
-import { paint, esc, shuffle } from "./data.js?v=1207db80";
-import { pic } from "./pics.js?v=1207db80";
-import { say, ding, bonk, fanfare } from "./speech.js?v=1207db80";
-import { apple, speaker, close, arrow } from "./art.js?v=1207db80";
-import { finishLevel } from "./store.js?v=1207db80";
+import { buildLevel, sectionById } from "./levels.js?v=ae771cd6";
+import { paint, esc, shuffle } from "./data.js?v=ae771cd6";
+import { pic } from "./pics.js?v=ae771cd6";
+import { say, ding, bonk, fanfare } from "./speech.js?v=ae771cd6";
+import { apple, speaker, close, arrow } from "./art.js?v=ae771cd6";
+import { finishLevel } from "./store.js?v=ae771cd6";
 
 let S = null; // состояние игры
 let root = null;
@@ -22,7 +22,11 @@ function next(delay = 900) {
     if (S.i >= S.rounds.length) win(); else draw();
   }, delay);
 }
-function good(el) { ding(); el?.classList.add("ok"); }
+function good(el) {
+  ding(); el?.classList.add("ok");
+  const l = root.querySelector(".lion"); // львёнок радуется
+  if (l) { l.classList.remove("jump"); void l.offsetWidth; l.classList.add("jump"); }
+}
 function bad(el) {
   bonk(); S.miss++;
   if (el) { el.classList.remove("no"); void el.offsetWidth; el.classList.add("no"); }
@@ -39,8 +43,8 @@ function draw(talk = true) {
   root.innerHTML = `<section class="game s-${S.sec}">
     <header class="ghead">
       <a class="b3 white round" href="#/s/${S.sec}" aria-label="Выйти из уровня">${close}</a>
-      <div class="prog" role="progressbar" aria-label="Пройдено" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div>
-      <button class="b3 sun round" data-a="again" aria-label="Послушать ещё раз">${speaker}</button>
+      <div class="pbar"><img class="lion" src="img/lev-golova.webp" alt="" draggable="false"><div class="prog" role="progressbar" aria-label="Пройдено" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100"><i style="width:${pct}%"></i></div></div>
+      <button class="b3 sun round" data-a="again" aria-label="Послушать ещё раз"${r.speak ? "" : ' style="visibility:hidden" tabindex="-1"'}>${speaker}</button>
     </header>
     <div class="gbody">
       <div class="ask"><b>${esc(r.ask)}</b><span class="ru">${esc(r.ru)}</span></div>
@@ -81,7 +85,7 @@ function body(r) {
   }
   if (r.t === "glue") {
     if (S.step) return `<div class="show has-pic">${face({ pic: r.pic, label: r.word })}</div>`;
-    return `<div class="glue"><span class="tile">${lb(r.on)}</span><span class="plus">+</span><span class="tile">${lb(r.rime)}</span></div>
+    return `<div class="glue"><span class="tile">${lb(r.on)}</span><span class="plus" aria-hidden="true">·</span><span class="tile">${lb(r.rime)}</span></div>
       <button class="b3 sun blend" data-a="blend">${arrow}<span>Blend!</span></button>`;
   }
   if (r.t === "yn") {
@@ -97,11 +101,12 @@ function win() {
   finishLevel(S.sec, S.n, apples);
   fanfare();
   setTimeout(() => say(apples === 3 ? "Excellent!" : "Well done!"), 500);
-  const colors = ["#FF5A4E", "#FFC93C", "#62CC4A", "#2F6DF6", "#8A4DF0", "#fff"];
+  const colors = ["#FF6B57", "#FFC531", "#6CC24A", "#4C9BF5", "#9B6BF2", "#fff"];
   const conf = Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${colors[i % 6]};border-radius:${i % 2 ? "50%" : "3px"};animation-delay:${(i % 9) * 0.08}s"></i>`).join("");
   const sec = sectionById(S.sec);
   const nextBtn = S.n < 5 ? `<a class="b3 wide" href="#/play/${S.sec}/${S.n + 1}">Дальше: уровень ${S.n + 1}</a>` : `<a class="b3 wide" href="#/">Другой раздел</a>`;
   root.insertAdjacentHTML("beforeend", `<div class="win" role="dialog" aria-label="Уровень пройден"><div class="confetti">${conf}</div><div class="box">
+    <img class="win-lion" src="img/lev-rad.webp" alt="" draggable="false">
     <h2>${apples === 3 ? "Excellent!" : "Well done!"}</h2>
     <p class="hint">${esc(sec.ru)}: уровень ${S.n} пройден</p>
     <div class="apples">${[1, 2, 3].map((k) => apple(k <= apples)).join("")}</div>

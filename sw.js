@@ -1,5 +1,8 @@
 // Работа без интернета. Свой кэш с приставкой проекта (скилл «Выкладка», 5).
-const CACHE = "fatima-english-v3";
+const CACHE = "fatima-english-v4";
+// Картинки слов и львёнка (js/pics.js, брендбук 3)
+const IMG = ("apple ball cat dog egg fish gift hat ink jam kite leaf moon nut orange pig queen rain sun tree umbrella van web box "
+  + "yoyo zip bag map bed pen hen fox pot bus cup bug lev lev-golova lev-rad").split(" ").map((n) => `img/${n}.webp`);
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png",
   "fonts/nunito.woff2", "css/vars.css", "css/app.css", "css/home.css", "css/game.css",
@@ -8,7 +11,12 @@ const FILES = [
 ];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(FILES.map((f) => new Request(f, { cache: "no-cache" })))));
+  // Свои файлы и все живые записи голоса из audio/index.json.
+  e.waitUntil(caches.open(CACHE).then(async (c) => {
+    await c.addAll([...FILES, ...IMG].map((f) => new Request(f, { cache: "no-cache" })));
+    const j = await (await fetch("audio/index.json", { cache: "no-cache" })).json();
+    await c.addAll(["audio/index.json", ...Object.values(j.clips).map((x) => "audio/" + x.f)]);
+  }));
   self.skipWaiting();
 });
 self.addEventListener("activate", (e) => {

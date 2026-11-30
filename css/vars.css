@@ -1,4 +1,4 @@
-/* Все значения вида. Источник: docs/Брендбук.md (версия 2) */
+/* Все значения вида. Источник: docs/Брендбук.md (версия 3, «жёлтый мультик») */
 @font-face {
   font-family: "Nunito";
   src: url("../fonts/nunito.woff2") format("woff2");
@@ -6,28 +6,29 @@
   font-display: swap;
 }
 :root {
-  --sea: #3DB4F2;
-  --sea-deep: #1F8FD6;
-  --grass: #62CC4A;
-  --grass-dark: #3E9E2E;
-  --sand: #FFE08A;
-  --coral: #FF5A4E;
-  --coral-dark: #D93A30;
-  --blue: #2F6DF6;
-  --blue-dark: #1F4FC4;
-  --plum: #8A4DF0;
-  --plum-dark: #6430C2;
-  --sun: #FFC93C;
-  --sun-dark: #E0A10F;
-  --night: #232046;
+  --cream: #FFF4CC;
+  --sun: #FFC531;
+  --sun-dark: #E8A315;
+  --sun-soft: #FFE9A8;
+  --coral: #FF6B57;
+  --coral-dark: #E04E3B;
+  --blue: #4C9BF5;
+  --blue-dark: #2F7AD6;
+  --plum: #9B6BF2;
+  --plum-dark: #7A4AD6;
+  --grass: #6CC24A;
+  --grass-dark: #4E9E32;
   --cloud: #FFFFFF;
-  --mist: #6B6A8A;
+  --night: #4A3426;
+  --mist: #8C7462;
+  --line: #F1DFA6;
+  --ok-soft: #E3F6D6;
 
-  --sun-soft: #FFF1C7;
-
+  --soft: 0 10px 24px rgba(74, 52, 38, .10);
   --font: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --r: 20px;
-  --r-tile: 18px;
-  --edge: 3px solid var(--night);
+  --r: 22px;
+  --r-tile: 24px;
+  --r-card: 28px;
+  --edge: 0 solid transparent;
   --tap: 56px;
 }

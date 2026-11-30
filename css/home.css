@@ -4,46 +4,44 @@
   padding: calc(16px + env(safe-area-inset-top)) 16px calc(28px + env(safe-area-inset-bottom));
 }
 .home > *, .sect > * { width: 100%; max-width: 480px; margin-left: auto; margin-right: auto; }
-.sect.coral { background: var(--coral); }
-.sect.blue { background: var(--blue); }
-.sect.plum { background: var(--plum); }
-.sect.grass { background: var(--grass-dark); }
 
 /* Шапка: три колонки, середина ровно по центру */
 .hhead { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 10px; }
 .hhead > :first-child { justify-self: start; }
 .hhead > :last-child { justify-self: end; }
-.hhead h1 { color: #fff; font-weight: 900; font-size: 28px; line-height: 1.15; text-align: center; }
+.hhead h1 { color: var(--night); font-weight: 900; font-size: 28px; line-height: 1.15; text-align: center; }
 .home .hhead { grid-template-columns: 1fr; justify-items: center; gap: 12px; }
 .home .hhead > * { justify-self: center; }
 .logo {
   display: inline-flex; align-items: center; justify-content: center;
   width: 76px; height: 76px; background: var(--cloud); border: var(--edge); border-radius: 22px;
-  box-shadow: 0 6px 0 #C9C6E0, 0 6px 0 3px var(--night);
+  box-shadow: 0 6px 0 var(--line), var(--soft);
   font-weight: 900; font-size: 40px; line-height: 1;
 }
+.logo-lion { width: 112px; height: 112px; margin-bottom: -6px; }
 .home .hhead h1 { font-size: clamp(28px, 9vw, 40px); }
-.lead { color: #fff; font-weight: 700; font-size: 16px; line-height: 1.4; text-align: center; margin-top: 14px; margin-bottom: 22px; }
+.lead { color: var(--mist); font-weight: 700; font-size: 16px; line-height: 1.4; text-align: center; margin-top: 14px; margin-bottom: 22px; }
 
 /* Карточки разделов */
 .secs, .lvls { display: flex; flex-direction: column; gap: 18px; }
 .sec, .lvl {
   display: grid; grid-template-columns: 44px minmax(0, 1fr) auto; align-items: center; gap: 12px;
   min-height: 104px; padding: 12px 14px;
-  border: var(--edge); border-radius: 24px; text-decoration: none;
-  box-shadow: 0 6px 0 rgba(35,32,70,.35), 0 6px 0 3px var(--night);
+  border: var(--edge); border-radius: var(--r-card); text-decoration: none;
+  box-shadow: 0 6px 0 rgba(232,163,21,.35), var(--soft);
   transition: transform .1s, box-shadow .1s;
 }
 .sec { color: #fff; }
-.sec:active, a.lvl:active { transform: translateY(5px); box-shadow: 0 1px 0 rgba(35,32,70,.35), 0 1px 0 3px var(--night); }
+.sec:active, a.lvl:active { transform: translateY(5px); box-shadow: 0 1px 0 rgba(232,163,21,.35); }
 .sec.coral { background: var(--coral); }
 .sec.blue { background: var(--blue); }
 .sec.plum { background: var(--plum); }
-.sec.grass { background: var(--grass-dark); }
+.sec.grass { background: var(--grass); }
 .num {
   display: flex; align-items: center; justify-content: center;
   width: 44px; height: 44px; border-radius: 50%;
   background: var(--cloud); color: var(--night); border: var(--edge);
+  box-shadow: 0 3px 0 rgba(74,52,38,.15);
   font-weight: 900; font-size: 22px;
 }
 .num svg { width: 24px; height: 24px; }
@@ -52,7 +50,7 @@
 .txt > span { font-size: 14px; font-weight: 700; line-height: 1.3; overflow-wrap: anywhere; }
 .dots { display: flex; gap: 6px; margin-top: 4px; }
 .dots i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #fff; }
-.dots i.on { background: var(--sun); border-color: var(--night); }
+.dots i.on { background: var(--sun); border-color: #fff; }
 .sample {
   display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
   width: 76px; height: 76px; overflow: hidden;
@@ -65,8 +63,8 @@
 
 /* Уровни */
 .lvl { background: var(--cloud); color: var(--night); min-height: 88px; }
-.lvl.lock { background: #E6E4F2; color: var(--mist); box-shadow: 0 6px 0 3px var(--night); }
-.lvl.lock .num { background: #E6E4F2; }
+.lvl.lock { background: #F6EBC8; color: var(--mist); box-shadow: var(--soft); }
+.lvl.lock .num { background: #F6EBC8; }
 .lvl.done .num { background: var(--sun); }
 .lvl .txt b { font-size: 20px; }
 .lvl .txt > span { font-size: 18px; font-weight: 900; }
@@ -75,8 +73,8 @@
 .apples svg { width: 24px; height: 24px; }
 
 .foot { display: flex; flex-direction: column; align-items: center; gap: 14px; margin-top: 28px; }
-.link { background: none; border: 0; min-height: 44px; padding: 0 12px; color: #fff; font-weight: 800; font-size: 16px; text-decoration: underline; }
-.ver { color: #fff; opacity: .85; font-size: 14px; }
+.link { background: none; border: 0; min-height: 44px; padding: 0 12px; color: var(--mist); font-weight: 800; font-size: 16px; text-decoration: underline; }
+.ver { color: var(--mist); font-size: 14px; }
 
 @media (min-width: 700px) {
   .home > *, .sect > * { max-width: 560px; }
